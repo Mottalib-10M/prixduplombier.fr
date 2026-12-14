@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Prix du Plombier: report a published price that has changed, a rule summed up wrongly, a question about the method, or embed the estimator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not plumbers and cannot send anyone: for a leak, turn off the water and call a professional or your insurer’s assistance line.</p>
+    <h2>Report an error</h2>
+    <p>For a price, include the link to the price page that has changed, or paste the estimator’s share link: it carries your choices, nothing else. Do not send a named invoice or an address: we do not need them. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We recommend no plumber, settle no dispute and give no legal advice on an individual case. A dispute can be reported on <a href="https://signal.conso.gouv.fr" rel="nofollow noopener" target="_blank">SignalConso</a>, the French government complaints site; a court conciliator or a consumer association can help.</p>
+    <h2>Embed the estimator</h2>
+    <p>Consumer associations, building managers, letting agencies, local media: the estimator can be embedded free in an iframe. The code is on the <a href={route('widget', lang)}>Embed the estimator</a> page.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Prix du Plombier; full details are in the <a href={route('terms', lang)}>legal notice</a>. Page reviewed on {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

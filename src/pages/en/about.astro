@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="Prix du Plombier: who estimates your French plumber price" description="Who publishes Prix du Plombier, why a neutral estimator of plumber prices in France, where the published prices and quote rules come from, how to report errors." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Prix du Plombier</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Prix du Plombier (“the plumber’s price”) is published by Radif Partners. It is meant for the moment water runs where it should not, or stops running altogether: before you call, know what a plumbing call-out usually costs in France, and which amount no longer adds up.</p>
+    <h2>Why this site exists</h2>
+    <p>Search for a plumber’s price in France and you land on networks selling the call-out, quote forms that want your phone number, and guides that disagree. For a routine repair one says 100 to 300 euros, another 150 to 450; for evenings one says +20%, another +100%. Some still claim a quote is only due above 150 euros, which has been wrong since 2017. We set those prices side by side, with their date and link, and derive a range and an amount to refuse, without asking you for anything.</p>
+    <h2>Where the figures come from</h2>
+    <p>Prices come from published French price guides, read on {displayDate(P.retrieved_at, 'en-GB')} and cited on every page; the Paris-region price level comes from Insee, the national statistics office; the rules on quotes and payment come from the order of 24 January 2017, the Consumer Code and DGCCRF and INC guidance; the tenant–landlord split comes from decree 87-712, and water damage from Service-public.fr. The calculation is described in the <a href={route('method', lang)}>method</a>.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a plumber, a call-out platform or a government service. We sell no call-out, pass on no contact details and take no commission. Our estimates are not rates: only the plumber’s written quote binds them.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. Estimates are worked out in your browser: nothing you enter is sent anywhere. If it ever shows advertising, it will never sit above the tool and will not be presented as a plumber recommendation.</p>
+    <h2>Also in French</h2><p>Every page exists in French and English: an expat whose sink overflows on a Sunday discovers at the same time the compulsory quote, the weekend surcharge and how costs are shared with the landlord.</p>
+    <h2>Write to us</h2><p>A published price that has changed, a bill far above the threshold, a rule summed up wrongly: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Prices read on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

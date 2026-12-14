@@ -1,0 +1,12 @@
+---
+/** Aiguillage vers l'outil principal d'une page (src/content : `tool` et `outil`). */
+import PrixTool from './PrixTool';
+import DevisTool from './DevisTool';
+import type { Tool } from '../../lib/guide-types';
+import { route } from '../../i18n/routes';
+interface Props { tool: Tool; lang: 'fr' | 'en'; id: string; opts?: Record<string, unknown>; methodHref?: string }
+const { tool, lang, id, opts = {}, methodHref } = Astro.props;
+const o = opts as any;
+---
+{tool === 'prix' && <PrixTool client:load lang={lang} id={id} methodHref={methodHref} devisHref={route('devis-plombier', lang)} recoursHref={`${route('arnaque-plombier', lang)}#recours`} {...o} />}
+{tool === 'devis' && <DevisTool client:load lang={lang} id={id} methodHref={methodHref} {...o} />}

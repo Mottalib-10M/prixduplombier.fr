@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the plumber prices published here come from, how they become an estimate, who answers for them, how often they are reread, and what happens when an error is reported." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial and corrections policy</h1>
+    <p>A range set too low makes you refuse an honest price; too high, it covers an abuse. Here is where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every range, threshold and rule summed up here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Two kinds of source, never mixed up</h2>
+    <ul>
+      <li><strong>Rules</strong> (quotes, payment, cooling-off, tenant repairs) come from official texts: Légifrance, DGCCRF and INC guidance.</li>
+      <li><strong>Prices</strong> come from price guides published by private firms, because no official scale exists. Each is cited with its link and the date read; the site always says the result is an estimate.</li>
+    </ul>
+    <p>No price comes from a forum, a single customer review or an advert. A guide that gives no figure for the job is not used.</p>
+    <h2>No plumber recommended</h2><p>We rank and recommend no business, and none has paid to appear here. Guides are cited for their figures, not as recommendations.</p>
+    <h2>Checks before publication</h2><p>Medians, thresholds, the surcharge and the Paris-region factor are tests; an update that does not reproduce them is blocked.</p>
+    <h2>Update schedule</h2><p>Prices are reread at least every six months and whenever a source changes; the date read is shown on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source page.</li><li>Fix the parameter file, add a test.</li><li>New date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any plumber, call-out platform or insurer. Any commercial relationship would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

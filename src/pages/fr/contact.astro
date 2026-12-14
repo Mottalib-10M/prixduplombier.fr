@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Écrire à l’éditeur de Prix du Plombier : signaler un prix publié qui a changé, une règle mal résumée, une question sur la méthode, ou intégrer l’estimateur sur votre site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>Une seule adresse, lue chaque semaine : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous ne sommes pas plombiers et ne pouvons envoyer personne : pour une fuite, coupez l’eau et appelez un professionnel ou votre assisteur.</p>
+    <h2>Signaler une erreur</h2>
+    <p>Pour un prix, joignez le lien de la page de prix qui a changé, ou collez le lien de partage de l’estimateur : il reprend vos choix, rien d’autre. N’envoyez ni facture nominative ni adresse : nous n’en avons pas besoin. La procédure est décrite dans la <a href={route('editorial', lang)}>charte éditoriale</a>.</p>
+    <h2>Ce que nous ne pouvons pas faire</h2>
+    <p>Nous ne recommandons aucun plombier, n’arbitrons aucun litige et ne donnons pas de conseil juridique sur un cas particulier. Un litige se signale sur <a href="https://signal.conso.gouv.fr" rel="nofollow noopener" target="_blank">SignalConso</a> ; un conciliateur de justice ou une association de consommateurs peut vous aider.</p>
+    <h2>Intégrer l’estimateur</h2>
+    <p>Associations de consommateurs, syndics, agences immobilières, médias locaux : l’estimateur s’intègre gratuitement en iframe. Le code est sur la page <a href={route('widget', lang)}>Intégrer l’estimateur</a>.</p>
+    <h2>Éditeur</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} répond du contenu de Prix du Plombier ; l’identité complète figure dans les <a href={route('terms', lang)}>mentions légales</a>. Page revue le {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

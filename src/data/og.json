@@ -1,0 +1,20 @@
+{
+ "accent": "#0E5A78",
+ "symbol": "PdP",
+ "variants": [
+  {
+   "file": "og-fr.png",
+   "title": "Prix d'un plombier 2026\nle juste prix avant d'appeler",
+   "subtitle": "Fuite · WC bouchés · Chauffe-eau · Canalisation · 12 villes",
+   "badge": "Prix publiés, datés et sourcés · Devis vérifié",
+   "brand": "Prix du Plombier"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Plumber prices in France 2026\nthe fair price before you call",
+   "subtitle": "Leak · Blocked toilet · Water heater · Drain · 12 cities",
+   "badge": "Published prices, dated and sourced",
+   "brand": "Prix du Plombier"
+  }
+ ]
+}

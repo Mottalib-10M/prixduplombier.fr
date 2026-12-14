@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title={`Charte éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les prix de plombier publiés ici, comment ils deviennent une estimation, qui en répond, à quel rythme ils sont relus, et ce qui se passe quand une erreur est signalée." lang={lang} noindex={true} breadcrumbs={[{ label: 'Charte éditoriale' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Charte éditoriale et politique de correction</h1>
+    <p>Une fourchette trop basse fait refuser un prix honnête ; trop haute, elle couvre un abus. Voici d’où viennent nos chiffres et ce que nous faisons quand l’un d’eux est faux.</p>
+    <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque fourchette, de chaque seuil et de chaque règle résumée ici. Un chiffre qui ne correspond pas à sa source se signale à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Deux sortes de sources, jamais confondues</h2>
+    <ul>
+      <li><strong>Les règles</strong> (devis, paiement, rétractation, réparations locatives) viennent de textes officiels : Légifrance, fiches de la répression des fraudes (DGCCRF) et de l’INC.</li>
+      <li><strong>Les prix</strong> viennent de guides de prix publiés par des acteurs privés, parce qu’aucun barème officiel n’existe. Chacun est cité avec son lien et la date du relevé ; le site dit toujours qu’il s’agit d’une estimation.</li>
+    </ul>
+    <p>Aucun prix ne vient d’un forum, d’un avis client isolé ou d’une annonce. Un guide qui ne publie pas de fourchette chiffrée pour l’intervention n’est pas utilisé.</p>
+    <h2>Pas de plombier recommandé</h2><p>Nous ne classons ni ne recommandons aucun professionnel, et aucun n’a payé pour figurer ici. Les guides cités le sont pour leurs chiffres, pas comme des recommandations.</p>
+    <h2>Contrôles avant publication</h2><p>Les médianes, les seuils, la majoration et le coefficient d’Île-de-France sont des tests ; une mise à jour qui ne les retrouve pas est bloquée.</p>
+    <h2>Calendrier de mise à jour</h2><p>Les prix sont relus au moins tous les six mois et chaque fois qu’une source change ; la date du relevé est affichée sur chaque page.</p>
+    <h2>Traitement des erreurs</h2>
+    <ol><li>Vérification sur la page source.</li><li>Correction du fichier de paramètres, ajout d’un test.</li><li>Nouvelle date sur les pages concernées.</li></ol>
+    <h2>Indépendance</h2><p>Aucun lien commercial avec un plombier, une plateforme de dépannage ou un assureur. Toute relation commerciale serait indiquée en clair.</p>
+    <p>Voir aussi la <a href={route('method', lang)}>méthode</a>. Version : {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

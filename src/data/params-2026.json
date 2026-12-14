@@ -1,0 +1,527 @@
+{
+  "_lisezmoi": "Tout ce que le moteur applique vit ici (RECETTE §4). Il n'existe aucun barème officiel du prix d'un plombier : les prix sont libres. Les fourchettes ci-dessous sont des PRIX PUBLIÉS par des guides de prix, relus sur la page citée le 2026-11-23 ; le site les présente toujours comme des estimations. Les règles de droit (devis, paiement, réparations locatives, dégât des eaux) viennent de textes officiels. Chaque prix porte sa source (clé de « sources »).",
+  "year": 2026,
+  "retrieved_at": "2026-11-23",
+  "valid_from": "2026-11-23",
+  "valid_to": "2027-05-31",
+  "arrondi_eur": 5,
+  "marge_refus": 0.1,
+  "_marge_refus": "Refusez au-delà de : plus haut prix publié + 10 % (choix éditorial de tolérance), puis mêmes coefficients soir/nuit/week-end et Île-de-France que le prix courant.",
+  "interventions": {
+    "fuite": {
+      "label": {
+        "fr": "Réparation d'une fuite visible (évier, tuyau, WC, raccord)",
+        "en": "Repairing a visible leak (sink, pipe, toilet, fitting)"
+      },
+      "court": {
+        "fr": "Fuite visible réparée",
+        "en": "Visible leak repaired"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneurs",
+          "min": 100,
+          "max": 300
+        },
+        {
+          "src": "habitatpresto",
+          "min": 150,
+          "max": 450
+        },
+        {
+          "src": "abctravaux",
+          "min": 100,
+          "max": 300
+        }
+      ]
+    },
+    "wc": {
+      "label": {
+        "fr": "Débouchage de WC (ventouse, furet), sans sanibroyeur",
+        "en": "Unblocking a toilet (plunger, auger), no macerator"
+      },
+      "court": {
+        "fr": "WC débouchés",
+        "en": "Toilet unblocked"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneurs",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "src": "mesdepanneursWc",
+          "min": 100,
+          "max": 180
+        },
+        {
+          "src": "abctravaux",
+          "min": 100,
+          "max": 200
+        }
+      ]
+    },
+    "evier": {
+      "label": {
+        "fr": "Débouchage d'un évier, d'un lavabo, d'une douche ou d'une baignoire",
+        "en": "Unblocking a sink, basin, shower or bath"
+      },
+      "court": {
+        "fr": "Évier, lavabo ou douche débouché",
+        "en": "Sink, basin or shower unblocked"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneurs",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "src": "habitatpresto",
+          "min": 100,
+          "max": 250
+        },
+        {
+          "src": "abctravaux",
+          "min": 80,
+          "max": 150
+        }
+      ]
+    },
+    "canalisation": {
+      "label": {
+        "fr": "Débouchage d'une canalisation au furet ou à la machine",
+        "en": "Unblocking a drain pipe with an auger or machine"
+      },
+      "court": {
+        "fr": "Canalisation débouchée (furet)",
+        "en": "Drain unblocked (auger)"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneursWc",
+          "min": 100,
+          "max": 250
+        },
+        {
+          "src": "habitatpresto",
+          "min": 100,
+          "max": 180
+        }
+      ]
+    },
+    "hydrocurage": {
+      "label": {
+        "fr": "Hydrocurage (eau sous haute pression) d'une canalisation de maison",
+        "en": "High-pressure water jetting of a house drain"
+      },
+      "court": {
+        "fr": "Hydrocurage (eau sous pression)",
+        "en": "High-pressure jetting"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneursWc",
+          "min": 275,
+          "max": 400
+        }
+      ]
+    },
+    "eau_chaude": {
+      "label": {
+        "fr": "Chauffe-eau électrique sans eau chaude : résistance ou thermostat changé",
+        "en": "Electric water heater with no hot water: element or thermostat replaced"
+      },
+      "court": {
+        "fr": "Plus d'eau chaude : pièce changée",
+        "en": "No hot water: part replaced"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneursResistance",
+          "min": 150,
+          "max": 350
+        },
+        {
+          "src": "mesdepanneursThermostat",
+          "min": 100,
+          "max": 300
+        }
+      ]
+    },
+    "groupe_securite": {
+      "label": {
+        "fr": "Remplacement du groupe de sécurité d'un chauffe-eau (100 à 200 litres)",
+        "en": "Replacing a water heater's safety valve unit (100 to 200 litres)"
+      },
+      "court": {
+        "fr": "Groupe de sécurité changé",
+        "en": "Safety valve replaced"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneursGroupe",
+          "min": 170,
+          "max": 250
+        }
+      ]
+    },
+    "chasse": {
+      "label": {
+        "fr": "Réparation d'une chasse d'eau qui coule (mécanisme, flotteur, joint)",
+        "en": "Repairing a running toilet cistern (mechanism, float, seal)"
+      },
+      "court": {
+        "fr": "Chasse d'eau réparée",
+        "en": "Cistern repaired"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneurs",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "src": "habitatpresto",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "src": "abctravaux",
+          "min": 100,
+          "max": 250
+        }
+      ]
+    },
+    "recherche_fuite": {
+      "label": {
+        "fr": "Recherche de fuite non destructive (fuite cachée)",
+        "en": "Non-destructive leak detection (hidden leak)"
+      },
+      "court": {
+        "fr": "Recherche de fuite cachée",
+        "en": "Hidden leak detection"
+      },
+      "prix": [
+        {
+          "src": "mesdepanneurs",
+          "min": 420,
+          "max": 540
+        },
+        {
+          "src": "abctravaux",
+          "min": 150,
+          "max": 400
+        }
+      ]
+    }
+  },
+  "horaires": {
+    "_note": "Soir, nuit, week-end, jour férié : majoration courante retenue de 50 %. Publiée : +20 à +50 % (Habitatpresto), +20 à +100 % (MesDépanneurs), soirée +50 % en moyenne et nuit ou week-end +100 % en moyenne (ABC Travaux). Les guides l'appliquent au taux horaire ; nous l'appliquons au prix entier (estimation prudente, à la hausse).",
+    "majoration_courante": 0.5,
+    "sources": [
+      "habitatpresto",
+      "mesdepanneurs",
+      "abctravaux"
+    ]
+  },
+  "zones": {
+    "_note": "Insee Première n° 1959 (juillet 2023) : en 2022, les prix à la consommation en région parisienne dépassent de 7 % ceux de la province. Coefficient appliqué aux villes d'Île-de-France ; 1 ailleurs.",
+    "idf": 1.07,
+    "province": 1
+  },
+  "deplacement": {
+    "_note": "Frais de déplacement publiés, quand ils sont facturés à part : Habitatpresto 20 à 40 € en province, 30 à 50 € en Île-de-France ; ABC Travaux 20 à 50 € ; MesDépanneurs 30 à 60 €. Nos fourchettes sont des prix totaux : la plupart des prix publiés (MesDépanneurs : « déplacement compris ») incluent déjà le déplacement. Montré comme part du total, jamais ajouté.",
+    "province": [
+      20,
+      40
+    ],
+    "idf": [
+      30,
+      50
+    ],
+    "sources": [
+      "habitatpresto",
+      "abctravaux",
+      "mesdepanneurs"
+    ]
+  },
+  "references": {
+    "_note": "Repères publiés, non utilisés dans le calcul.",
+    "colonne": {
+      "src": "mesdepanneursWc",
+      "min": 700,
+      "max": 900
+    },
+    "colonne_hp": {
+      "src": "habitatpresto",
+      "min": 750,
+      "max": 1100
+    },
+    "sanibroyeur": {
+      "src": "mesdepanneursWc",
+      "min": 200,
+      "max": 350
+    },
+    "taux_horaire_province": {
+      "src": "habitatpresto",
+      "min": 40,
+      "max": 90
+    },
+    "taux_horaire_idf": {
+      "src": "habitatpresto",
+      "min": 60,
+      "max": 135
+    },
+    "groupe_piece": {
+      "src": "thermor",
+      "min": 30,
+      "max": 60
+    },
+    "ballon_200": {
+      "src": "mesdepanneursBallon",
+      "min": 850,
+      "max": 1550
+    }
+  },
+  "assurance": {
+    "_note": "Service-public.fr F1352 et Que Choisir (convention IRSI).",
+    "declaration_jours_ouvres": 5,
+    "irsi_plafond_ht": 5000,
+    "expertise_seuil_courant": 1600
+  },
+  "devis": {
+    "_note": "Mentions et obligations relevées dans la fiche DGCCRF et la page de l'INC sur l'arrêté du 24 janvier 2017 (en vigueur depuis le 1er avril 2017). Plaintes 2019 : enquête DGCCRF sur le dépannage à domicile.",
+    "en_vigueur": "2017-04-01",
+    "mentions": [
+      {
+        "id": "identite",
+        "fr": "Nom, adresse et statut de l'entreprise, avec son numéro SIRET (le numéro officiel de l'entreprise)",
+        "en": "Company name, address, legal form and SIRET number (the company's official number)"
+      },
+      {
+        "id": "date",
+        "fr": "Date du devis et adresse de l'intervention",
+        "en": "Date of the quote and address of the job"
+      },
+      {
+        "id": "detail",
+        "fr": "Le détail : chaque travail et chaque pièce, avec son prix",
+        "en": "The detail: each task and each part, with its price"
+      },
+      {
+        "id": "deplacement",
+        "fr": "Frais de déplacement, s'il y en a",
+        "en": "Call-out (travel) charge, if any"
+      },
+      {
+        "id": "total",
+        "fr": "Le prix total, taxes comprises",
+        "en": "The total price, taxes included"
+      },
+      {
+        "id": "gratuit",
+        "fr": "Si le devis est payant, il doit le dire avant",
+        "en": "If the quote is charged, they must say so beforehand"
+      },
+      {
+        "id": "validite",
+        "fr": "Date limite du prix (obligatoire, même en urgence)",
+        "en": "Date until which the price holds (required, even in an emergency)"
+      }
+    ],
+    "plaintes_serrurerie_2019": 923,
+    "plaintes_plomberie_2019": 694,
+    "taux_anomalie_2023": 0.64,
+    "controles_2023": 548,
+    "paiement_delai_jours": 7,
+    "retractation_jours": 14
+  },
+  "sources": {
+    "arrete2017": {
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000033935539",
+      "label": {
+        "fr": "Arrêté du 24 janvier 2017 relatif à l'information du consommateur sur les prix des prestations de dépannage, de réparation et d'entretien (Légifrance)",
+        "en": "Order of 24 January 2017 on consumer price information for call-out, repair and maintenance work (Légifrance)"
+      },
+      "published": "2017-01-24",
+      "official": true
+    },
+    "dgccrfFiche": {
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/plomberie-serrurerie-chauffage-choisir-le-bon-professionnel-pour-un-depannage-domicile",
+      "label": {
+        "fr": "DGCCRF — Plomberie, serrurerie, chauffage : choisir le bon professionnel pour un dépannage à domicile",
+        "en": "DGCCRF — Plumbing, locksmithing, heating: choosing the right professional for a home call-out"
+      },
+      "published": "2025-07-01",
+      "official": true
+    },
+    "dgccrfArnaques": {
+      "url": "https://www.economie.gouv.fr/dgccrf/depannage-domicile-gare-aux-arnaques",
+      "label": {
+        "fr": "DGCCRF — Dépannage à domicile : gare aux arnaques",
+        "en": "DGCCRF — Home call-outs: beware of scams"
+      },
+      "published": "2025-07-08",
+      "official": true
+    },
+    "dgccrfEnquete": {
+      "url": "https://www.economie.gouv.fr/dgccrf/secteur-du-depannage-domicile-64-des-entreprises-controlees-par-les-services-de-la-dgccrf",
+      "label": {
+        "fr": "DGCCRF — Secteur du dépannage à domicile : 64 % des entreprises contrôlées en anomalie",
+        "en": "DGCCRF — Home call-out sector: 64% of businesses checked had irregularities"
+      },
+      "official": true
+    },
+    "incDevis": {
+      "url": "https://www.inc-conso.fr/content/prestations-de-depannage-de-reparation-et-dentretien-une-meilleure-information-sur-les-prix",
+      "label": {
+        "fr": "INC — Prestations de dépannage, de réparation et d'entretien : une meilleure information sur les prix",
+        "en": "INC (French consumer institute) — Call-out, repair and maintenance: better price information"
+      },
+      "official": true
+    },
+    "inseePrix": {
+      "url": "https://www.insee.fr/fr/statistiques/7649921",
+      "label": {
+        "fr": "Insee Première n° 1959 — En 2022, les prix en région parisienne dépassent de 7 % ceux de la province",
+        "en": "Insee Première no. 1959 — In 2022, prices in the Paris region were 7% above the rest of France"
+      },
+      "published": "2023-07-11",
+      "official": true
+    },
+    "signalConso": {
+      "url": "https://signal.conso.gouv.fr",
+      "label": {
+        "fr": "SignalConso — signaler un problème à la DGCCRF",
+        "en": "SignalConso — report a problem to the DGCCRF"
+      },
+      "official": true
+    },
+    "decret87712": {
+      "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006491868",
+      "label": {
+        "fr": "Décret n° 87-712 du 26 août 1987 relatif aux réparations locatives, annexe (Légifrance)",
+        "en": "Decree 87-712 of 26 August 1987 on tenant repairs, annex (Légifrance)"
+      },
+      "published": "1987-08-30",
+      "official": true
+    },
+    "spReparations": {
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31697",
+      "label": {
+        "fr": "Service-public.fr — Entretien courant et réparations locatives à la charge du locataire (vérifié le 21 mai 2025)",
+        "en": "Service-public.fr — Routine upkeep and repairs payable by the tenant (checked 21 May 2025)"
+      },
+      "published": "2025-05-21",
+      "official": true
+    },
+    "spDegatEaux": {
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1352",
+      "label": {
+        "fr": "Service-public.fr — Assurance dégâts des eaux (vérifié le 25 juillet 2025)",
+        "en": "Service-public.fr — Water damage insurance (checked 25 July 2025)"
+      },
+      "published": "2025-07-25",
+      "official": true
+    },
+    "quechoisirIrsi": {
+      "url": "https://www.quechoisir.org/conseils-degats-des-eaux-la-prise-en-charge-des-frais-de-recherche-n55777/",
+      "label": {
+        "fr": "Que Choisir — Dégâts des eaux : la prise en charge des frais de recherche (7 juin 2018)",
+        "en": "Que Choisir — Water damage: who pays for leak detection (7 June 2018)"
+      },
+      "published": "2018-06-07"
+    },
+    "mesdepanneurs": {
+      "url": "https://www.mesdepanneurs.fr/blog/tarifs-moyens-plombier",
+      "label": {
+        "fr": "MesDépanneurs — Prix d'un plombier : tarifs et devis réels (mis à jour le 4 septembre 2026)",
+        "en": "MesDépanneurs — Plumber prices and real quotes (updated 4 September 2026)"
+      },
+      "published": "2026-09-04"
+    },
+    "mesdepanneursWc": {
+      "url": "https://www.mesdepanneurs.fr/blog/prix-debouchage-wc",
+      "label": {
+        "fr": "MesDépanneurs — Prix débouchage WC et canalisations (mis à jour le 30 décembre 2025)",
+        "en": "MesDépanneurs — Toilet and drain unblocking prices (updated 30 December 2025)"
+      },
+      "published": "2025-12-30"
+    },
+    "mesdepanneursGroupe": {
+      "url": "https://www.mesdepanneurs.fr/blog/groupe-securite-chauffe-eau-qui-coule",
+      "label": {
+        "fr": "MesDépanneurs — Groupe de sécurité du chauffe-eau qui coule (mis à jour le 24 juin 2026)",
+        "en": "MesDépanneurs — Leaking water-heater safety valve (updated 24 June 2026)"
+      },
+      "published": "2026-06-24"
+    },
+    "mesdepanneursResistance": {
+      "url": "https://www.mesdepanneurs.fr/blog/resistance-chauffe-eau",
+      "label": {
+        "fr": "MesDépanneurs — Résistance de chauffe-eau : prix (mis à jour le 30 décembre 2025)",
+        "en": "MesDépanneurs — Water-heater element: prices (updated 30 December 2025)"
+      },
+      "published": "2025-12-30"
+    },
+    "mesdepanneursThermostat": {
+      "url": "https://www.mesdepanneurs.fr/blog/tester-changer-thermostat-chauffe-eau",
+      "label": {
+        "fr": "MesDépanneurs — Tester et changer le thermostat d'un chauffe-eau (mis à jour le 30 décembre 2025)",
+        "en": "MesDépanneurs — Testing and replacing a water-heater thermostat (updated 30 December 2025)"
+      },
+      "published": "2025-12-30"
+    },
+    "habitatpresto": {
+      "url": "https://www.habitatpresto.com/mag/plomberie/tarif-plombier",
+      "label": {
+        "fr": "Habitatpresto — Tarif plombier (11 mars 2024)",
+        "en": "Habitatpresto — Plumber rates (11 March 2024)"
+      },
+      "published": "2024-03-11"
+    },
+    "abctravaux": {
+      "url": "https://abctravaux.org/tarif-plombier-prix-dintervention-en-2026/",
+      "label": {
+        "fr": "ABC Travaux — Tarif plombier : prix d'intervention en 2026 (mis à jour le 26 juin 2026)",
+        "en": "ABC Travaux — Plumber rates: call-out prices in 2026 (updated 26 June 2026)"
+      },
+      "published": "2026-06-26"
+    },
+    "thermor": {
+      "url": "https://www.thermor.fr/nos-conseils/prix-changement-chauffe-eau",
+      "label": {
+        "fr": "Thermor — Prix pour changer un chauffe-eau (mis à jour le 20 janvier 2026)",
+        "en": "Thermor — Cost of replacing a water heater (updated 20 January 2026)"
+      },
+      "published": "2026-01-20"
+    },
+    "mesdepanneursBallon": {
+      "url": "https://www.mesdepanneurs.fr/blog/tarif-remplacement-chauffe-eau-200l",
+      "label": {
+        "fr": "MesDépanneurs — Remplacement de chauffe-eau : tarifs pour 100 L, 150 L et 200 L (publié le 6 juillet 2026) : 200 L électrique fourni et posé 850 à 1 550 €, 200 L recommandé pour une famille de 4 à 5 personnes, remplacement conseillé au-delà de 10 ans, en cas de fuite importante ou de pannes répétées",
+        "en": "MesDépanneurs — Water heater replacement: prices for 100, 150 and 200 litres (published 6 July 2026): 200-litre electric supplied and fitted €850 to €1,550, 200 litres recommended for a family of 4 to 5, replacement advised beyond 10 years, with a major leak or repeated breakdowns"
+      },
+      "published": "2026-07-06"
+    },
+    "maifAssistance": {
+      "url": "https://www.maif.fr/habitation/guide-assurance-habitation/depannage-plombier",
+      "label": {
+        "fr": "MAIF — Dépannage par un plombier : quelle prise en charge par l'assurance ? (mis à jour le 11 juillet 2023) : certains contrats habitation incluent une assistance plomberie, à appeler avant le plombier",
+        "en": "MAIF — Plumber call-out: what does insurance cover? (updated 11 July 2023): some home policies include plumbing assistance, to call before the plumber"
+      },
+      "published": "2023-07-11"
+    },
+    "spGaranties": {
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2958",
+      "label": {
+        "fr": "Service-public.fr — Garanties après réception des travaux : parfait achèvement 1 an, bon fonctionnement 2 ans (vérifié le 25 septembre 2026)",
+        "en": "Service-public.fr — Guarantees after acceptance of building work: completion 1 year, proper functioning 2 years (checked 25 September 2026)"
+      },
+      "published": "2026-09-25",
+      "official": true
+    }
+  }
+}

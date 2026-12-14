@@ -1,0 +1,103 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : prix publiés, médianes, seuil, majoration, zone, devis, tests, limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, formatDecimal, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const tag = fr ? 'fr-FR' : 'en-GB';
+const $ = (n: number) => formatMoney(n, 0, lang);
+const pc = (x: number) => formatPercent(x, 0, lang);
+const $c = (n: number) => formatMoney(n, Number.isInteger(n) ? 0 : 2, lang);
+const st = M.etapesSeuil('wc', 'hors');
+const d = (iso: string) => displayDate(iso, tag);
+const title = fr ? 'Méthode : comment le prix d’un plombier est estimé, sources' : 'Method: how the French plumber price is estimated, sources';
+const description = fr ? 'Méthode du calcul : prix publiés de plomberie relevés, médianes, montant à refuser, majoration du soir, écart Insee de Paris, déplacement, devis, tests.' : 'How the plumber price estimator works: published prices collected, medians, amount to refuse, evening surcharge, the Insee Paris factor, call-out, quote, tests.';
+const h1 = fr ? 'Méthode et sources' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const cs = M.estimer('wc'), csn = M.estimer('wc', 'hors'), csi = M.estimer('wc', 'jour', 'idf');
+const dp = M.deplacement('province'), di = M.deplacement('idf');
+const rows = M.INTERVENTIONS.map((id) => ({ id, e: M.estimer(id), n: M.publies(id).length }));
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {fr ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Aucun texte ne fixe ce que doit coûter un plombier : ses prix sont libres. Le calcul ne prétend donc pas donner « le » prix. Il dit ce qui est courant au vu des prix que publient plusieurs guides, et à partir de quel montant un prix ne s’explique plus par eux. Chaque valeur vient du fichier <code>src/data/params-2026.json</code>, relu le {d(P.retrieved_at)} ; aucune page n’écrit un prix à la main.</p>
+    <h2>1. Les prix relevés</h2>
+    <p>Pour chacun des {rows.length} dépannages couverts, nous notons la fourchette de jour publiée par chaque guide, avec son lien et sa date : MesDépanneurs (plusieurs pages), Habitatpresto et ABC Travaux. Certains publient les prix de leur propre réseau, d’autres des moyennes de rédaction. Quand un guide ne dit pas si ses prix sont hors taxes ou taxes comprises, nous le signalons dans la liste des sources plutôt que de corriger son chiffre.</p>
+    <h2>2. Le prix habituel : deux médianes</h2>
+    <p>Le bas de la fourchette est la médiane (la valeur du milieu) des prix bas publiés ; le haut, la médiane des prix hauts. Exemple, WC bouchés : prix bas 100, 100 et 100 euros, médiane 100 ; prix hauts 200, 180 et 200 euros, médiane 200. Prix habituel : {$(cs.bas)} à {$(cs.haut)}. Une source isolée, très chère ou très bon marché, ne déplace pas ce résultat. Quand un seul guide chiffre un cas, comme le groupe de sécurité du chauffe-eau, la fourchette est la sienne et l’outil le dit.</p>
+    <h2>3. « Refusez au-delà de »</h2>
+    <p><strong>Le prix publié le plus haut, plus 10 %, avec la même majoration du soir et de Paris que le prix habituel.</strong> WC bouchés en journée : 200 euros au plus, plus 10 %, soit {$(cs.alerte)}. Ces 10 % sont une tolérance que nous choisissons, pour ne pas faire refuser un prix honnête placé au sommet des prix publiés. Le résultat est arrondi aux 5 euros supérieurs, donc toujours au-dessus du prix habituel ; un test le vérifie pour chaque cas. Ce n’est pas un plafond légal : un prix plus haut peut se justifier (accès difficile, pièce rare), mais par écrit, sur le devis.</p>
+    <h2>4. Soir, nuit, week-end, jour férié</h2>
+    <p>Les guides publient des majorations très dispersées : +20 à +50 % chez Habitatpresto, +20 à +100 % chez MesDépanneurs, +50 % le soir et +100 % la nuit ou le week-end en moyenne chez ABC Travaux. Nous retenons +{pc(P.horaires.majoration_courante)}, appliqué au prix habituel comme au montant à refuser. Les guides l’appliquent au taux horaire ; nous l’appliquons au prix entier, ce qui donne un seuil plutôt large. Exemple, WC bouchés le soir : {$(csn.bas)} à {$(csn.haut)}, refusez au-delà de {$(csn.alerte)}.</p>
+    <p data-etapes><strong>Le seuil du soir, étape par étape</strong> (WC bouchés, hors Paris) : {$c(st.max)} (le prix publié le plus haut) + {$c(st.marge)} (marge de 10 %) = {$c(st.max + st.marge)} ; + {$c(st.soir)} (majoration : {$c(st.max + st.marge)} × {formatDecimal(P.horaires.majoration_courante, 1, lang)}) = {$c(st.brut)} ; arrondi aux 5 euros supérieurs : {$c(st.seuil)}. Un test vérifie que ces étapes redonnent le montant de l’outil, pour chaque cas.</p>
+    <h2>5. Paris et l’Île-de-France</h2>
+    <p>L’Insee (Insee Première n° 1959, juillet 2023) a mesuré en 2022 des prix à la consommation supérieurs de 7 % en région parisienne. Pour Paris et sa région, nous ajoutons ces 7 % ; ailleurs, rien. Exemple, WC bouchés de jour : {$(csi.bas)} à {$(csi.haut)}, refusez au-delà de {$(csi.alerte)}. Certains guides annoncent 30 à 50 % de plus à Paris, sans mesure à l’appui : nous ne les suivons pas, et les autres grandes villes reçoivent le prix national.</p>
+    <h2>6. Le déplacement</h2>
+    <p>Nos fourchettes sont des prix totaux, déplacement compris, comme la plupart des prix publiés. Quand il est facturé à part, les guides l’annoncent à {$(dp.min)} à {$(dp.max)} en province et {$(di.min)} à {$(di.max)} en Île-de-France (Habitatpresto), 20 à 50 euros chez ABC Travaux. L’outil le montre comme une part du total, jamais comme un supplément.</p>
+    <h2>7. Arrondi</h2>
+    <p>Les prix habituels sont arrondis aux {$(P.arrondi_eur)} les plus proches : une précision à l’euro serait fausse.</p>
+    <h2>8. Le devis et les droits</h2>
+    <p>Le contrôle de devis reprend les mentions de l’arrêté du 24 janvier 2017, en vigueur depuis le 1er avril 2017, résumées par la DGCCRF et l’INC. Le paiement le jour même et l’absence de rétractation pour une réparation urgente demandée chez soi viennent du Code de la consommation (articles L221-10 et L221-28). Le partage locataire / propriétaire vient du décret n° 87-712 et de Service-public.fr ; le dégât des eaux et la recherche de fuite, de Service-public.fr et de la convention entre assureurs (IRSI) résumée par Que Choisir.</p>
+    <h2>9. Les tests</h2>
+    <p>Médianes, seuils (toujours au-dessus du prix habituel), majoration, coefficient de Paris, déplacement, arrondi et verdict aux limites sont des tests (<code>src/lib/engine/prix.test.ts</code>) ; un test en échec bloque la publication.</p>
+    <h2>Ce que le site ne fait pas</h2>
+    <ul>
+      <li>Il ne donne pas de tarif : seul le devis engage le plombier.</li>
+      <li>Il ne voit pas votre installation : un ballon à remplacer, une colonne d’immeuble, un tuyau encastré ou un accès difficile sortent des fourchettes.</li>
+      <li>Il ne recommande aucun plombier et ne transmet aucun contact. La mise en relation n’existe pas sur ce site.</li>
+    </ul>
+    <h2>Dépannages couverts</h2>
+    <ul>{rows.map((r) => <li>{P.interventions[r.id].label.fr} : {$(r.e.bas)} à {$(r.e.haut)} en journée, hors Paris, refusez au-delà de {$(r.e.alerte)} ({r.n} source{r.n > 1 ? 's' : ''})</li>)}</ul>
+    <h2>Mises à jour</h2>
+    <p>Les prix sont relus au moins tous les six mois. Une erreur signalée à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> est vérifiée sur la source, corrigée et transformée en test. Voir la <a href={route('editorial', lang)}>charte éditoriale</a>.</p>
+    <h2>Toutes les sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.fr}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Prix relevés le <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>No rule sets what a plumber should charge in France: prices are free. The estimator therefore does not claim to give “the” price. It says what is usual given the prices several guides publish, and from what amount a price is no longer explained by them. Every value comes from <code>src/data/params-2026.json</code>, reread on {d(P.retrieved_at)}; no page types a price by hand.</p>
+    <h2>1. Prices collected</h2>
+    <p>For each of the {rows.length} call-outs covered, we record the daytime range each guide publishes, with its link and date: MesDépanneurs (several pages), Habitatpresto and ABC Travaux. Some publish their own network’s prices, others editorial averages. Where a guide does not say whether its prices include VAT, we say so in the source list rather than adjust its figure.</p>
+    <h2>2. The usual price: two medians</h2>
+    <p>The low end is the median (middle value) of the published low prices; the high end, the median of the high prices. Example, blocked toilet: low prices 100, 100 and 100 euros, median 100; high prices 200, 180 and 200 euros, median 200. Usual price: {$(cs.bas)} to {$(cs.haut)}. One isolated source, very dear or very cheap, does not move the result. Where a single guide prices a case, such as the water heater safety valve, the range is that guide’s and the tool says so.</p>
+    <h2>3. “Refuse above”</h2>
+    <p><strong>The highest published price plus 10%, with the same evening and Paris uplift as the usual price.</strong> Blocked toilet by day: 200 euros at most, plus 10%, so {$(cs.alerte)}. The 10% is a tolerance we choose, so that an honest price at the top of the published range is not refused. The result is rounded up to the next 5 euros, so it always stays above the usual price; a test checks this for every case. It is not a legal cap: a higher price can be justified (difficult access, a rare part), but in writing, on the quote.</p>
+    <h2>4. Evenings, nights, weekends, bank holidays</h2>
+    <p>Guides publish widely scattered surcharges: +20 to +50% at Habitatpresto, +20 to +100% at MesDépanneurs, +50% in the evening and +100% at night or weekends on average at ABC Travaux. We use +{pc(P.horaires.majoration_courante)}, on the usual price and on the amount to refuse. Guides apply it to the hourly rate; we apply it to the whole price, which gives a rather generous threshold. Example, blocked toilet in the evening: {$(csn.bas)} to {$(csn.haut)}, refuse above {$(csn.alerte)}.</p>
+    <p data-etapes><strong>The evening threshold, step by step</strong> (blocked toilet, outside Paris): {$c(st.max)} (the highest published price) + {$c(st.marge)} (10% margin) = {$c(st.max + st.marge)}; + {$c(st.soir)} (surcharge: {$c(st.max + st.marge)} × {formatDecimal(P.horaires.majoration_courante, 1, lang)}) = {$c(st.brut)}; rounded up to the next 5 euros: {$c(st.seuil)}. A test checks that these steps give back the tool’s amount, in every case.</p>
+    <h2>5. Paris and Île-de-France</h2>
+    <p>Insee (Insee Première no. 1959, July 2023) measured consumer prices 7% higher in the Paris region in 2022. For Paris and its region we add those 7%; elsewhere nothing. Example, blocked toilet by day: {$(csi.bas)} to {$(csi.haut)}, refuse above {$(csi.alerte)}. Some guides claim 30 to 50% more in Paris, with no measurement behind it: we do not follow them, and other large cities get the national price.</p>
+    <h2>6. The call-out charge</h2>
+    <p>Our ranges are total prices, call-out included, like most published prices. When it is charged separately, guides put it at {$(dp.min)} to {$(dp.max)} outside Paris and {$(di.min)} to {$(di.max)} in Île-de-France (Habitatpresto), 20 to 50 euros at ABC Travaux. The tool shows it as part of the total, never as an extra.</p>
+    <h2>7. Rounding</h2>
+    <p>Usual prices are rounded to the nearest {$(P.arrondi_eur)}: precision to the euro would be false.</p>
+    <h2>8. The quote and your rights</h2>
+    <p>The quote checker lists the items required by the order of 24 January 2017, in force since 1 April 2017, as summed up by the DGCCRF and the INC. Same-day payment and the lack of a cooling-off period for urgent repairs requested at home come from the Consumer Code (articles L221-10 and L221-28). The tenant–landlord split comes from decree 87-712 and Service-public.fr; water damage and leak detection from Service-public.fr and the insurers’ agreement (IRSI) as summed up by Que Choisir.</p>
+    <h2>9. Tests</h2>
+    <p>Medians, thresholds (always above the usual price), surcharge, Paris factor, call-out, rounding and the verdict at each boundary are tests (<code>src/lib/engine/prix.test.ts</code>); a failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul>
+      <li>It gives no rate: only the quote binds the plumber.</li>
+      <li>It cannot see your plumbing: a tank to replace, a shared building stack, a pipe inside a wall or difficult access fall outside the ranges.</li>
+      <li>It recommends no plumber and passes on no contact details. There is no matching service on this site.</li>
+    </ul>
+    <h2>Call-outs covered</h2>
+    <ul>{rows.map((r) => <li>{P.interventions[r.id].label.en}: {$(r.e.bas)} to {$(r.e.haut)} by day, outside Paris, refuse above {$(r.e.alerte)} ({r.n} source{r.n > 1 ? 's' : ''})</li>)}</ul>
+    <h2>Updates</h2>
+    <p>Prices are reread at least every six months. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the source, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Prices read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

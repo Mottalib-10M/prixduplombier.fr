@@ -1,0 +1,21 @@
+{
+ "name": "Prix du Plombier",
+ "short_name": "Prix du Plombier",
+ "description": "Prix d'un plombier en 2026 : fuite, WC bouchés, chauffe-eau, canalisation, de jour ou de nuit, par ville. Estimation sourcée, seuil d'alerte et devis vérifié.",
+ "start_url": "/fr/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0E5A78",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

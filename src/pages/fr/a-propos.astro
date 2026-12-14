@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'fr';
+---
+<PageLayout title="Prix du Plombier : qui estime le prix de votre plombier" description="Qui édite Prix du Plombier, pourquoi un estimateur neutre du prix d’un plombier, d’où viennent les prix et les règles du devis, comment signaler une erreur." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'À propos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'À propos' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">À propos de Prix du Plombier</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Prix du Plombier est édité par Radif Partners. Il sert au moment où l’eau coule là où elle ne devrait pas, ou ne coule plus du tout : avant d’appeler, savoir ce qu’un dépannage de plomberie coûte d’habitude, et quel montant ne s’explique plus.</p>
+    <h2>Pourquoi ce site existe</h2>
+    <p>Tapez « plombier prix » : vous tombez sur des réseaux qui vendent l’intervention, des formulaires de devis qui veulent votre téléphone, et des guides qui ne s’accordent pas. Pour un dépannage courant, l’un annonce 100 à 300 euros, l’autre 150 à 450 ; pour le soir, l’un dit +20 %, l’autre +100 %. Certains écrivent encore qu’un devis n’est dû qu’au-delà de 150 euros, ce qui est faux depuis 2017. Nous mettons ces prix côte à côte, avec leur date et leur lien, et en tirons une fourchette et un montant à refuser, sans rien vous demander.</p>
+    <h2>D’où viennent les chiffres</h2>
+    <p>Les prix viennent des guides de prix publiés, relevés le {displayDate(P.retrieved_at, 'fr-FR')} et cités sur chaque page ; le niveau des prix en Île-de-France vient de l’Insee ; les règles du devis et du paiement viennent de l’arrêté du 24 janvier 2017, du Code de la consommation et des fiches de la répression des fraudes (DGCCRF) et de l’INC ; le partage entre locataire et propriétaire vient du décret n° 87-712, et le dégât des eaux de Service-public.fr. Le calcul est décrit dans la <a href={route('method', lang)}>méthode</a>.</p>
+    <h2>Ce que nous ne sommes pas</h2>
+    <p>Radif Partners n’est ni plombier, ni plateforme de dépannage, ni service de l’État. Nous ne vendons aucune intervention, ne transmettons aucun contact et ne touchons aucune commission. Nos estimations ne sont pas des tarifs : seul le devis écrit du professionnel l’engage.</p>
+    <h2>Financement et données</h2><p>Le site est gratuit et sans inscription. Les estimations se calculent dans votre navigateur : rien de ce que vous saisissez n’est envoyé. S’il affiche un jour de la publicité, elle ne sera jamais placée au-dessus de l’outil et ne sera pas présentée comme une recommandation de plombier.</p>
+    <h2>Une version anglaise</h2><p>Chaque page existe en anglais : un expatrié dont l’évier déborde un dimanche découvre en même temps le devis obligatoire, les majorations du week-end et le partage des frais avec son propriétaire.</p>
+    <h2>Nous écrire</h2><p>Un prix publié qui a changé, une facture très au-dessus du seuil, une règle mal résumée : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Voir aussi la <a href={route('editorial', lang)}>charte éditoriale</a> et les <a href={route('terms', lang)}>mentions légales</a>.</p>
+    <p class="text-sm text-navy-700">Prix relevés le <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'fr-FR')}</time>.</p>
+  </div>
+</PageLayout>
