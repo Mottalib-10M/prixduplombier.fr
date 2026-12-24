@@ -1,0 +1,4 @@
+[
+  {"page": "*", "chiffre": "Fourchettes de prix publiées par les guides (mesdepanneurs, habitatpresto, abctravaux), relues le 2026-11-23 : relecture des pages sources ; si elles ont changé, ajouter un bloc « Prix relevés en 2027 » sous la grille 2026", "source": "clés « sources » de src/data/params-2026.json", "relireLe": "2027-02-23"},
+  {"page": "/fr/", "chiffre": "Écart de prix Paris/province (Insee Première n° 1959, +7 %) et fin de validité des fourchettes (valid_to)", "source": "https://www.insee.fr/fr/statistiques/7649921", "relireLe": "2027-05-31"}
+]
